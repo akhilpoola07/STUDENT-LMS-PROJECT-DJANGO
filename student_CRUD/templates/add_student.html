@@ -1,0 +1,20 @@
+{% extends "master.html" %} {% block title %} Add Student {% endblock title %}
+{% block content %}
+<h1 class="text-center mt-3 mb-3">Add Student</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 border p-4 shadow-sm rounded">
+            <h2 class="text-center mb-4">Add Student</h2>
+            <form method="POST"> {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}
