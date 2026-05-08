@@ -15,3 +15,14 @@ class StudentForm(forms.ModelForm):
         # Automatically add 'form-control' class to all fields
         for field in self.fields.values():
             field.widget.attrs.update({'class': 'form-control'})
+'''
+from django import forms
+from .models import StudentDetail
+
+
+class StudentForm(forms.ModelForm) :
+        class Meta :
+                model = StudentDetail
+                fields = ["student_name", "email", "course", "enrollment_date"]
+                
+'''
